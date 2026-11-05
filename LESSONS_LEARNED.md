@@ -95,3 +95,9 @@ time something bites, even if it feels obvious in the moment.
   one was "technically sound" and none was load-bearing; the cook had to strip them back out
   across three angry rounds. Final card: one page, six steps. Before any change, ask "does the
   soup fail without this?" — if no, it doesn't go on the card.
+
+- **Cloud (Linux) builds false-fail the footer gate on every recipe.** Linux Chromium's fallback
+  font splits the letter-spaced footer into one-letter spans, so `overflow_check` never finds the
+  "Aguillon House Kitchen" / "Page N/M" anchor and flags the footer itself (Toum, a known-good
+  card, fails identically there). Not a real overflow. In that environment, verify by joining
+  spans per line before matching the anchor; the Windows laptop build is unaffected.

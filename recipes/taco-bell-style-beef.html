@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root{
+    --char-black:#1a1714;
+    --broth-gold:#c8941e;
+    --smoke-gray:#6b6560;
+    --paper:#f7f4ee;
+    --line:#d8d0c4;
+  }
+  @page{ size:letter; margin:0; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--char-black); background:var(--paper); }
+  .page{ width:8.5in; height:11in; padding:0.55in 0.7in; position:relative; page-break-after:always; overflow:hidden; }
+  .page:last-child{ page-break-after:auto; }
+
+  .kicker{ font-size:8.5pt; letter-spacing:.32em; text-transform:uppercase; color:var(--broth-gold); font-weight:700; }
+  h1{ font-size:28pt; line-height:1.02; letter-spacing:-.01em; margin:5px 0 4px; font-weight:800; }
+  h1.sm{ font-size:23pt; }
+  .sub{ font-size:9pt; color:var(--smoke-gray); letter-spacing:.02em; }
+  .rule{ height:3px; background:var(--char-black); margin:11px 0 0; }
+  .rule.gold{ background:var(--broth-gold); }
+
+  .spec{ display:flex; gap:0; margin:14px 0 4px; border:1px solid var(--line); }
+  .spec div{ flex:1; padding:8px 10px; border-right:1px solid var(--line); }
+  .spec div:last-child{ border-right:none; }
+  .spec .lab{ font-size:7pt; letter-spacing:.18em; text-transform:uppercase; color:var(--smoke-gray); font-weight:700; }
+  .spec .val{ font-size:11.5pt; font-weight:800; margin-top:2px; }
+
+  h2{ font-size:10pt; letter-spacing:.2em; text-transform:uppercase; color:var(--char-black);
+      font-weight:800; margin:15px 0 7px; padding-bottom:4px; border-bottom:2px solid var(--broth-gold);
+      display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  h2 .note{ font-size:7.5pt; letter-spacing:.08em; color:var(--smoke-gray); font-weight:600; text-transform:none; text-align:right; flex:0 1 auto; white-space:normal; }
+  h2 .pt{ flex:0 0 auto; color:var(--broth-gold); }
+
+  .cols{ display:flex; gap:22px; }
+  .col{ flex:1; }
+
+  table.ing{ width:100%; border-collapse:collapse; font-size:9pt; }
+  table.ing td{ padding:3.5px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.ing td.amt{ text-align:right; font-weight:800; white-space:nowrap; width:78px; color:var(--char-black); }
+  table.ing tr:last-child td{ border-bottom:none; }
+  .ing .mut{ color:var(--smoke-gray); }
+
+  ol.steps{ list-style:none; counter-reset:s; margin-top:4px; }
+  ol.steps li{ counter-increment:s; position:relative; padding:5px 0 5px 26px; font-size:9pt; line-height:1.4; border-bottom:1px solid var(--line); }
+  ol.steps li:last-child{ border-bottom:none; }
+  ol.steps li::before{ content:counter(s); position:absolute; left:0; top:5px; width:17px; height:17px;
+      background:var(--broth-gold); color:var(--char-black); font-size:8pt; font-weight:800;
+      border-radius:50%; text-align:center; line-height:17px; }
+  ol.steps b{ font-weight:800; }
+
+  .callout{ background:#efe9dd; border-left:3px solid var(--broth-gold); padding:9px 12px; margin:10px 0; font-size:8.5pt; line-height:1.45; }
+  .callout b{ font-weight:800; }
+
+  .diag{ width:100%; border-collapse:collapse; font-size:8.5pt; margin-top:4px; }
+  .diag td,.diag th{ padding:5px 8px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+  .diag td.sym{ font-weight:800; width:26%; background:#efe9dd; }
+  .diag th{ font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:var(--smoke-gray); background:#efe9dd; }
+
+  .foot{ position:absolute; bottom:0.4in; left:0.7in; right:0.7in; display:flex; justify-content:space-between;
+         font-size:7pt; letter-spacing:.15em; text-transform:uppercase; color:var(--smoke-gray); border-top:1px solid var(--line); padding-top:6px; }
+
+  p.lead{ font-size:9pt; line-height:1.45; margin:6px 0; }
+  .mut{ color:var(--smoke-gray); }
+  .tag{ display:inline-block; font-size:7pt; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--broth-gold); margin-bottom:3px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="kicker">House Reference &nbsp;/&nbsp; v1.0</div>
+  <h1>Taco Bell-Style Seasoned Beef</h1>
+  <div class="sub">Copycat, poached and mashed (never browned) &middot; zero heat, kid-safe &middot; for steamed flour tortilla tacos</div>
+  <div class="rule"></div>
+
+  <div class="spec">
+    <div><div class="lab">Beef</div><div class="val">907 g lean (2 lb)</div></div>
+    <div><div class="lab">Blend</div><div class="val">23.4 g / lb</div></div>
+    <div><div class="lab">Water</div><div class="val">236 ml / lb</div></div>
+    <div><div class="lab">Time</div><div class="val">~25 min</div></div>
+  </div>
+
+  <h2>Seasoning Blend <span class="note">all dry; premix in bulk and dose 23.4 g per lb of beef</span></h2>
+  <table class="diag">
+    <tr><th>Ingredient</th><th>1 lb</th><th>2 lb</th></tr>
+    <tr><td class="sym">Chili powder <span class="mut">plain mild blend, no cayenne on the label</span></td><td>5.5 g</td><td>11 g</td></tr>
+    <tr><td class="sym">Onion powder</td><td>4 g</td><td>8 g</td></tr>
+    <tr><td class="sym">Kosher salt <span class="mut">by weight; as cooked, taste at the end</span></td><td>4.5 g</td><td>9 g</td></tr>
+    <tr><td class="sym">Sugar</td><td>2 g</td><td>4 g</td></tr>
+    <tr><td class="sym">Garlic powder</td><td>1.5 g</td><td>3 g</td></tr>
+    <tr><td class="sym">Cumin, ground</td><td>1.5 g</td><td>3 g</td></tr>
+    <tr><td class="sym">Tapioca flour <span class="mut">binder, stands in for their oats</span></td><td>1.5 g</td><td>3 g</td></tr>
+    <tr><td class="sym">Paprika <span class="mut">regular, not smoked</span></td><td>1.25 g</td><td>2.5 g</td></tr>
+    <tr><td class="sym">MSG</td><td>0.75 g</td><td>1.5 g</td></tr>
+    <tr><td class="sym">Cocoa powder <span class="mut">unsweetened</span></td><td>0.5 g</td><td>1 g</td></tr>
+    <tr><td class="sym">Dried oregano</td><td>0.25 g</td><td>0.5 g</td></tr>
+    <tr><td class="sym">Citric acid <span class="mut">acid lever; or 5 ml white vinegar per 2 lb</span></td><td>0.15 g</td><td>0.3 g</td></tr>
+    <tr><td class="sym"><b>Blend total</b></td><td><b>23.4 g</b></td><td><b>46.8 g</b></td></tr>
+    <tr><td class="sym">Lean ground beef <span class="mut">90/10 or 93/7</span></td><td>454 g</td><td>907 g</td></tr>
+    <tr><td class="sym">Poach water <span class="mut">goes in with the raw beef</span></td><td>177 ml</td><td>355 ml</td></tr>
+    <tr><td class="sym">Slurry water <span class="mut">blend is whisked into this</span></td><td>59 ml</td><td>118 ml</td></tr>
+  </table>
+
+  <div class="foot"><span>Aguillon House Kitchen</span><span>Seasoned Beef v1.0 &middot; 23.4 g blend per lb</span><span>Page 1 / 2</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="kicker">Method &middot; Assembly &middot; Troubleshooting</div>
+  <h1 class="sm">Execution</h1>
+  <div class="rule gold"></div>
+
+  <h2>Method <span class="note">cold start, mash early, no browning</span></h2>
+  <ol class="steps">
+    <li><b>Cold start:</b> <b>907 g beef + 355 ml water</b> into a cold skillet, then medium-high heat.</li>
+    <li><b>Mash:</b> potato masher <b>right away</b>, before anything sets. Work it hard <b>5&ndash;6 min</b> until no piece is bigger than a grain of rice and it&rsquo;s at a simmer. A spoon won&rsquo;t get it there.</li>
+    <li><b>Slurry:</b> whisk <b>46.8 g blend into 118 ml water</b> until no dry clumps (dry blend dumped in makes hot spots).</li>
+    <li><b>Season:</b> pour the slurry in, stir, drop to a <b>gentle simmer (small steady bubbles)</b> for <b>10&ndash;15 min</b>. Stop when it&rsquo;s thick-chili saucy, not dry. It tightens more off heat.</li>
+    <li><b>Taste:</b> kill the heat, then salt to taste.</li>
+    <li><b>Build:</b> 6&Prime; flour tortillas in a damp paper towel, <b>microwave 20&ndash;30 s</b> (warm and floppy, zero browning). Beef, mild cheddar fine-shred on the hot beef, cold fine-shredded iceberg, small-dice Roma. No onion, cilantro, or lime.</li>
+  </ol>
+
+  <div class="callout">
+    <b>The texture is the process:</b> poaching in water and mashing from cold is what gives the fine paste; browning gives crumbles and the wrong flavor. <b>Blend order follows Taco Bell&rsquo;s published list:</b> chili pepper, onion, and salt lead; garlic sits well below onion; cocoa, yeast-extract umami (MSG here), and citric acid are in it. <b>The onion/garlic swap, cocoa, MSG, and citric are new on this card and not cooked yet</b> If the first batch reads off, pull those back first.
+  </div>
+
+  <h2>Troubleshooting</h2>
+  <table class="diag">
+    <tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td class="sym">Crumbly, not paste</td><td>Pan was hot or mashing started late</td><td>Cold pan, mash from the first minute</td></tr>
+    <tr><td class="sym">Dry / stiff</td><td>Over-reduced</td><td>Splash of water, stir, off heat</td></tr>
+    <tr><td class="sym">Gummy</td><td>Too much tapioca</td><td>Hold 1.5 g/lb; loosen with water</td></tr>
+    <tr><td class="sym">Flat</td><td>Under-salted or no acid</td><td>Salt to taste; pinch more citric</td></tr>
+    <tr><td class="sym">Kid says it&rsquo;s spicy</td><td>Chili powder with cayenne</td><td>Plain mild chili powder only</td></tr>
+  </table>
+
+  <div class="foot"><span>Aguillon House Kitchen</span><span>Seasoned Beef v1.0 &middot; poach + mash</span><span>Page 2 / 2</span></div>
+</div>
+
+</body>
+</html>
