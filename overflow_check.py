@@ -34,8 +34,21 @@ def footer_collisions(pdf_path, safe_limit_in=0.58):
             continue
         # Anchor the footer line by content (not by lowest-y), so colliding body text near
         # the footer is NOT mistaken for the footer itself.
+        # Some Chromium versions fragment letter-spaced text into many tiny spans (each
+        # just 1-4 chars). Concatenate all spans sharing the same y-top before matching,
+        # so the footer mark is found even when split across dozens of fragments.
+        from collections import defaultdict as _dd
+        _by_y = _dd(str)
+        for top, bot, t in spans:
+            _by_y[round(top, 1)] += t
         footer_tops = [top for top, bot, t in spans
                        if FOOTER_MARK in _norm(t) or PAGE_RE.search(_norm(t))]
+        if not footer_tops:
+            # Retry with concatenated same-line text (handles fragmented spans)
+            for y_top, joined in _by_y.items():
+                if FOOTER_MARK in _norm(joined) or PAGE_RE.search(_norm(joined)):
+                    footer_tops = [top for top, bot, t in spans if abs(top - y_top) <= 1]
+                    break
         footer_y = min(footer_tops) if footer_tops else None
         for top, bot, t in spans:
             # The footer's own cells (kitchen mark, version, page N/M) share the footer line's

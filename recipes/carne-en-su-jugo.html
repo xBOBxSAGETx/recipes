@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root{
+    --char-black:#1a1714;
+    --broth-gold:#c8941e;
+    --smoke-gray:#6b6560;
+    --paper:#f7f4ee;
+    --line:#d8d0c4;
+  }
+  @page{ size:letter; margin:0; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--char-black); background:var(--paper); }
+  .page{ width:8.5in; height:11in; padding:0.55in 0.7in; position:relative; page-break-after:always; overflow:hidden; }
+  .page:last-child{ page-break-after:auto; }
+
+  .kicker{ font-size:8.5pt; letter-spacing:.32em; text-transform:uppercase; color:var(--broth-gold); font-weight:700; }
+  h1{ font-size:28pt; line-height:1.02; letter-spacing:-.01em; margin:5px 0 4px; font-weight:800; }
+  h1.sm{ font-size:23pt; }
+  .sub{ font-size:9pt; color:var(--smoke-gray); letter-spacing:.02em; }
+  .rule{ height:3px; background:var(--char-black); margin:11px 0 0; }
+  .rule.gold{ background:var(--broth-gold); }
+
+  .spec{ display:flex; gap:0; margin:14px 0 4px; border:1px solid var(--line); }
+  .spec div{ flex:1; padding:8px 10px; border-right:1px solid var(--line); }
+  .spec div:last-child{ border-right:none; }
+  .spec .lab{ font-size:7pt; letter-spacing:.16em; text-transform:uppercase; color:var(--smoke-gray); font-weight:700; }
+  .spec .val{ font-size:11.5pt; font-weight:800; margin-top:2px; }
+
+  h2{ font-size:10pt; letter-spacing:.2em; text-transform:uppercase; color:var(--char-black);
+      font-weight:800; margin:14px 0 7px; padding-bottom:4px; border-bottom:2px solid var(--broth-gold);
+      display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  h2 .note{ font-size:7.5pt; letter-spacing:.06em; color:var(--smoke-gray); font-weight:600; text-transform:none; text-align:right; flex:0 1 auto; white-space:normal; }
+  h2 .pt{ flex:0 0 auto; color:var(--broth-gold); }
+
+  .cols{ display:flex; gap:22px; }
+  .col{ flex:1; }
+  .cols3{ display:flex; gap:18px; }
+  .cols3 .col{ flex:1; }
+
+  table.ing{ width:100%; border-collapse:collapse; font-size:9pt; }
+  table.ing td{ padding:3px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.ing td.amt{ text-align:right; font-weight:800; white-space:nowrap; width:66px; color:var(--char-black); }
+  table.ing tr:last-child td{ border-bottom:none; }
+  .ing .mut{ color:var(--smoke-gray); }
+
+  ol.steps{ list-style:none; counter-reset:s; margin-top:4px; }
+  ol.steps li{ counter-increment:s; position:relative; padding:4px 0 4px 26px; font-size:9pt; line-height:1.38; border-bottom:1px solid var(--line); }
+  ol.steps li:last-child{ border-bottom:none; }
+  ol.steps li::before{ content:counter(s); position:absolute; left:0; top:4px; width:17px; height:17px;
+      background:var(--broth-gold); color:var(--char-black); font-size:8pt; font-weight:800;
+      border-radius:50%; text-align:center; line-height:17px; }
+  ol.steps b{ font-weight:800; }
+
+  .callout{ background:#efe9dd; border-left:3px solid var(--broth-gold); padding:9px 12px; margin:10px 0; font-size:8.5pt; line-height:1.45; }
+  .callout b{ font-weight:800; }
+
+  .diag{ width:100%; border-collapse:collapse; font-size:8.5pt; margin-top:4px; }
+  .diag td,.diag th{ padding:4px 8px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+  .diag td.sym{ font-weight:800; width:22%; background:#efe9dd; }
+  .diag th{ font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:var(--smoke-gray); background:#efe9dd; }
+
+  .foot{ position:absolute; bottom:0.4in; left:0.7in; right:0.7in; display:flex; justify-content:space-between;
+         font-size:7pt; letter-spacing:.15em; text-transform:uppercase; color:var(--smoke-gray); border-top:1px solid var(--line); padding-top:6px; }
+
+  p.lead{ font-size:9pt; line-height:1.45; margin:6px 0; }
+  .mut{ color:var(--smoke-gray); }
+  .tag{ display:inline-block; font-size:7pt; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--broth-gold); margin-bottom:3px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="kicker">Professional Guide &nbsp;/&nbsp; v1.0</div>
+  <h1>Carne en su Jugo</h1>
+  <div class="sub">Guadalajara-style &middot; tomatillo-serrano broth &middot; meat in its own juice</div>
+  <div class="rule"></div>
+
+  <div class="spec">
+    <div><div class="lab">Yield</div><div class="val">~3 L &middot; 4&ndash;6</div></div>
+    <div><div class="lab">Active</div><div class="val">45 min</div></div>
+    <div><div class="lab">Total</div><div class="val">~2 hr</div></div>
+    <div><div class="lab">Tomatillo : Beef</div><div class="val">1 : 1</div></div>
+  </div>
+
+  <h2>Temperature Targets <span class="note">broth simmers, never boils &mdash; the beef cooks in the liquid</span></h2>
+  <table class="diag">
+    <tr><td class="sym">Tomatillo boil</td><td>212&deg;F &mdash; until olive-green, soft</td></tr>
+    <tr><td class="sym">Broth simmer</td><td>190&ndash;200&deg;F &mdash; lazy bubbles, not a rolling boil</td></tr>
+    <tr><td class="sym">Bacon render</td><td>325&ndash;350&deg;F pan &mdash; garnish batch crispy; broth batch partial</td></tr>
+  </table>
+
+  <h2>Ingredients <span class="note">1:1 tomatillo to beef by weight is the ratio that makes the broth green</span></h2>
+  <div class="cols3">
+    <div class="col">
+      <span class="tag">Beef</span>
+      <table class="ing">
+        <tr><td>Sirloin or flank <span class="mut">thin-sliced, 3&ndash;6 mm strips</span></td><td class="amt">1 kg</td></tr>
+        <tr><td>Salt</td><td class="amt">to taste</td></tr>
+      </table>
+      <span class="tag" style="margin-top:8px;">Bacon</span>
+      <table class="ing">
+        <tr><td>Bacon <span class="mut">broth batch, chopped</span></td><td class="amt">450 g</td></tr>
+        <tr><td>Bacon <span class="mut">garnish batch, chopped</span></td><td class="amt">225 g</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <span class="tag">Green Broth</span>
+      <table class="ing">
+        <tr><td>Tomatillos <span class="mut">husked, rinsed</span></td><td class="amt">1 kg</td></tr>
+        <tr><td>Serrano chiles <span class="mut">seeded for kids</span></td><td class="amt">5&ndash;6</td></tr>
+        <tr><td>Cilantro <span class="mut">half the bunch</span></td><td class="amt">~30 g</td></tr>
+        <tr><td>Garlic cloves <span class="mut">raw</span></td><td class="amt">4</td></tr>
+        <tr><td>White onion <span class="mut">quarter, raw, for blender</span></td><td class="amt">~60 g</td></tr>
+        <tr><td>Water <span class="mut">tomatillo cooking liquid reserved</span></td><td class="amt">500&ndash;750 ml</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <span class="tag">Beans</span>
+      <table class="ing">
+        <tr><td>Pinto beans <span class="mut">dry, soaked overnight</span></td><td class="amt">450 g</td></tr>
+      </table>
+      <span class="tag" style="margin-top:8px;">Garnish</span>
+      <table class="ing">
+        <tr><td>Cilantro <span class="mut">remaining half, chopped</span></td><td class="amt">~30 g</td></tr>
+        <tr><td>White onion <span class="mut">remaining, diced raw</span></td><td class="amt">~180 g</td></tr>
+        <tr><td>Limes <span class="mut">quartered</span></td><td class="amt">2&ndash;3</td></tr>
+        <tr><td>Chicharrones <span class="mut">crushed</span></td><td class="amt">optional</td></tr>
+        <tr><td>Radishes <span class="mut">sliced thin</span></td><td class="amt">optional</td></tr>
+        <tr><td>Mexican crema</td><td class="amt">optional</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>&ldquo;En su jugo&rdquo; means the broth IS the beef&rsquo;s own juice.</b> The defining move: thin-sliced beef goes directly into simmering tomatillo broth and finishes there. No hard sear, no commercial beef broth, no jarred salsa. The liquid is tomatillo + water + the juice the meat releases. Cooked pinto beans go into the pot so they absorb the green broth. Bacon is a garnish and background flavor, not the cooking fat base.
+  </div>
+
+  <div class="foot"><span>Aguillon House Kitchen</span><span>Carne en su Jugo v1.0 &middot; targets + ingredients</span><span>Page 1 / 2</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="kicker">Beans &middot; Broth &middot; Pot &middot; Bowl</div>
+  <h1 class="sm">Execution</h1>
+  <div class="rule gold"></div>
+
+  <h2 style="margin:10px 0 5px;">Method <span class="note">beans pressure-cook while you build the broth and pot</span></h2>
+  <ol class="steps" style="margin-top:2px;">
+    <li style="padding:3px 0 3px 26px;"><b>Beans (Ninja Foodi):</b> drain and rinse <b>450 g soaked pintos</b>. Add to pot, water 2&Prime; above. Pressure cook HIGH <b>10 min</b>, natural release 10 min, then vent. Keep warm.</li>
+    <li style="padding:3px 0 3px 26px;"><b>Boil tomatillos:</b> cover <b>1 kg tomatillos</b> and <b>5&ndash;6 seeded serranos</b> with water. Boil <b>8&ndash;10 min</b> until olive-green and soft. Transfer to blender. <b>Reserve the cooking water.</b></li>
+    <li style="padding:3px 0 3px 26px;"><b>Blend green broth:</b> add <b>~30 g cilantro</b> (half the bunch), <b>4 garlic cloves</b>, <b>~60 g raw onion</b>. Blend smooth. Thin with <b>~240 ml</b> reserved tomatillo water. Set aside.</li>
+    <li style="padding:3px 0 3px 26px;"><b>Crisp garnish bacon:</b> fry <b>225 g chopped bacon</b> over medium heat until crispy. Remove to paper towels. <b>Pour off the fat.</b></li>
+    <li style="padding:3px 0 3px 26px;"><b>Render broth bacon:</b> add <b>450 g chopped bacon</b> to Dutch oven. Medium heat, partially rendered (not crispy). Leave it in.</li>
+    <li style="padding:3px 0 3px 26px;"><b>Cook the beef:</b> medium-high. Add <b>1 kg thin-sliced beef</b> in batches, light salt. Just until it loses raw color, ~2 min/batch. Return all to pot.</li>
+    <li style="padding:3px 0 3px 26px;"><b>Build the pot:</b> pour green broth over beef and bacon. Add <b>500&ndash;750 ml water</b>, liquid ~1&Prime; above meat. Add remaining <b>~180 g onion</b> in thick wedges, raw. Boil, reduce to lazy simmer (190&ndash;200&deg;F), cover, <b>20&ndash;25 min.</b></li>
+    <li style="padding:3px 0 3px 26px;"><b>Add beans:</b> add cooked pintos directly into pot. Stir. <b>Simmer 5&ndash;10 min</b> so beans absorb the broth.</li>
+    <li style="padding:3px 0 3px 26px;"><b>Season:</b> taste for salt. The broth should taste bright and meaty without commercial shortcuts.</li>
+    <li style="padding:3px 0 3px 26px;"><b>Serve:</b> ladle into deep bowls. Top with <b>crispy bacon</b>, fresh <b>cilantro</b>, <b>diced raw onion</b>, <b>lime</b>. Crush <b>chicharrones</b> on top. Radishes and crema if you have them.</li>
+  </ol>
+
+  <h2 style="margin:10px 0 5px;">Troubleshooting <span class="note">broth stays brothy &mdash; does not thicken</span></h2>
+  <table class="diag" style="margin-top:2px;">
+    <tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td class="sym">Thin broth</td><td>Too much water / low tomatillo</td><td>Hold 1:1 tomatillo-to-beef; add water conservatively</td></tr>
+    <tr><td class="sym">Tough beef</td><td>Too thick or simmered too long</td><td>Slice 3&ndash;6 mm; 20&ndash;25 min is enough</td></tr>
+    <tr><td class="sym">Flat flavor</td><td>No acid</td><td>Lime at the table &mdash; squeeze generously</td></tr>
+    <tr><td class="sym">Not green</td><td>Overcooked tomatillos / ratio off</td><td>Boil just to olive-green; more tomatillo = greener</td></tr>
+    <tr><td class="sym">Too spicy</td><td>Seeds in serranos</td><td>Seed every one; reduce to 3&ndash;4 if still hot</td></tr>
+  </table>
+
+  <div class="foot"><span>Aguillon House Kitchen</span><span>Carne en su Jugo v1.0 &middot; method + troubleshoot</span><span>Page 2 / 2</span></div>
+</div>
+
+</body>
+</html>
