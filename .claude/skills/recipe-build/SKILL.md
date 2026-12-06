@@ -1,6 +1,6 @@
 ---
 name: recipe-build
-description: Build a new recipe or substantially change an existing one the house way — and ALWAYS for bulk/freezer runs. Enforces the Recipe Build Protocol: interrogate inputs, define the target, function-map and STRIP (less = more), reason from mechanism + cultural grammar (NOT google summaries), settle unknowns with controlled tastings, never bulk an unvalidated recipe. Use whenever creating, converting, reworking, "fixing", or "auditing" a recipe.
+description: 'Build a new recipe or substantially change an existing one the house way — and ALWAYS for bulk/freezer runs. Enforces the Recipe Build Protocol: interrogate inputs, define the target, function-map and STRIP (less = more), reason from mechanism + cultural grammar (NOT google summaries), settle unknowns with controlled tastings, never bulk an unvalidated recipe. Use whenever creating, converting, reworking, "fixing", or "auditing" a recipe.'
 ---
 
 # Recipe Build Protocol
